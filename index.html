@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You for Your Feedback</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+    h1 {
+      color: #222;
+    }
+    p {
+      color: #555;
+      font-size: 16px;
+    }
+    a.button {
+      display: inline-block;
+      background: #1a73e8;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    a.button:hover {
+      background: #1558b0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Thanks for your feedback! ⭐</h1>
+    <p>If you enjoyed your experience, we’d really appreciate a quick Google review.</p>
+
+    <a id="reviewLink" class="button" href="#" target="_blank">
+      Leave Google Review
+    </a>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const reviewUrl = urlParams.get('link');
+
+    if (reviewUrl) {
+      document.getElementById('reviewLink').href = reviewUrl;
+    } else {
+      document.getElementById('reviewLink').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
